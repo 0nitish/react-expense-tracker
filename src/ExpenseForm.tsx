@@ -1,0 +1,78 @@
+import type { Category, Expense } from "./types";
+import { useState } from "react";
+import Button from "./components/Button";
+
+interface ExpenseFormProps {
+    onAddExpense: (expense: Expense) => void;
+}
+function ExpenseForm(props: ExpenseFormProps) {
+    const [title, setTitle] = useState('');
+    const [amount, setAmount] = useState('');
+    const [category, setCategory] = useState<Category>("other");
+    const [error, setError] = useState<string | null>(null);
+
+
+    function handleFormSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+
+        e.preventDefault();
+        const inputTitle = title.trim();
+        const inputAmount = Number(amount);
+        const inputCategory = category;
+        if (inputTitle !== "" && inputAmount > 0) {
+            props.onAddExpense({
+                id: crypto.randomUUID(),
+                title: inputTitle,
+                amount: inputAmount,
+                category: inputCategory,
+            });
+            setTitle("");
+            setAmount("");
+            setCategory("other");
+            setError(null);
+        } else {
+            setError("Title and Amount should be valid!");
+        }
+
+
+    }
+    const labelStyle = "block text-sm font-medium text-gray-700";
+    const inputStyle = "w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-600 focus:outline-none";
+
+    return (
+        <form className="rounded-md border-2 p-4 border-gray-100 shadow-xl mx-4" onSubmit={handleFormSubmit}>
+            <div>
+                <h3>Expense Form</h3>
+                <label className={labelStyle} htmlFor="title">Title</label>
+                <input className={inputStyle} id="title" type="text" onChange={(e) => setTitle(e.target.value)} value={title} placeholder="e.g. Chai, Vegitables" />
+                <label className={labelStyle} htmlFor="amount">Amount</label>
+                <input className={inputStyle} id="amount" type="number" value={amount} placeholder="e.g. 5" onChange={(e) => setAmount((e.target.value))} />
+                <label className={labelStyle} htmlFor="select-category">Select Category</label>
+                <select className={`w-full appearance-none rounded-lg border border-gray-300 bg-white px-3 py-2 pr-10 text-sm text-gray-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20`} id="select-category" value={category} onChange={(e) => setCategory(e.target.value as Category)}>
+                    <option value="food">Food</option>
+                    <option value="travel">Travel</option>
+                    <option value="bills">Bills</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="groceries">Groceries</option>
+                    <option value="other">Other</option>
+
+
+                </select>
+                <div className="mt-4">
+                    <Button label="Add Expense" type="submit" variant="primary" />
+                </div>
+            </div>
+            <div className={`shadow-rose-400 p-4  }`}>
+                {error && (<p className="text-red-500 text-md font-bold border-t-2 border-red-600" >
+                    {error}
+                </p>)
+                }
+
+
+            </div>
+        </form>
+    )
+}
+
+
+
+export default ExpenseForm;

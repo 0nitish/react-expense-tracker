@@ -3,41 +3,126 @@ import Button from './components/Button'
 import Badge from './components/Badge'
 import Navbar from './components/Navbar'
 import Card from './components/Card'
+import type { Expense } from './types'
+import { useState } from 'react'
+import type { Category } from './types'
+import ExpenseForm from './ExpenseForm'
+import categoryColor from './colorCode'
 
-const dummyExpense = [
+
+
+const dummyExpense: Expense[] = [
   {
-    id: 1,
-    title: "mouse",
-    amount: 600,
-    category: "electronic"
+    id: 'e1',
+    title: 'Morning Chai & Samosa',
+    amount: 45,
+    category: 'food',
+    date: '2026-12-19',
   },
   {
-    id: 2,
-    title: "cake",
-    amount: 250,
-    category: "food"
+    id: 'e2',
+    title: 'Fresh Vegetables & Fruits',
+    amount: 320,
+    category: 'groceries',
+    date: '2026-12-18',
   },
   {
-    id: 3,
-    title: "mobile recharge",
+    id: 'e3',
+    title: 'Auto Rickshaw to Station',
+    amount: 80,
+    category: 'travel',
+    date: '2026-12-18',
+  },
+  {
+    id: 'e4',
+    title: 'Mobile Recharge & Data Pack',
     amount: 299,
-    category: "bill"
+    category: 'bills',
+    date: '2026-12-16',
+  },
+  {
+    id: 'e5',
+    title: 'Paneer & Milk Packets',
+    amount: 210,
+    category: 'groceries',
+    date: '2026-12-15',
+  },
+  {
+    id: 'e6',
+    title: 'Electricity Bill',
+    amount: 1450,
+    category: 'bills',
+    date: '2026-12-12',
+  },
+  {
+    id: 'e7',
+    title: 'Dinner Thali',
+    amount: 180,
+    category: 'food',
+    date: '2026-12-10',
+  },
+  {
+    id: 'e8',
+    title: 'Notebook & Pens',
+    amount: 120,
+    category: 'other',
+    date: '2026-12-08',
   },
 ];
-const link = [{ id: 505, label: "Payment" }];
-function App() {
-  return (
-    <>
-      <Navbar brandName='Expense Tracker' links={link} />
-      <div className='grid grid-cols-1 md:grid-cols-3 gap-5 p-4'>
-        {dummyExpense.map((exp) => (
-          <Card title={exp.title} key={exp.id} subtitle={`₹${exp.amount}`}>
 
-            <Badge text={exp.category} color={exp.category === "food" ? "green" : "amber"} />
-            <Button label='Delete' variant='secondary' />
-          </Card>))}
+
+
+const link = [{ id: 505, label: "Payment" }];
+
+
+
+function App() {
+  const [expenses, setExpenses] = useState<Expense[]>(dummyExpense);
+
+  const [selectedCategory, setSelectedCategory] = useState<Category | "all">("all");
+
+  const visibleExpenses = selectedCategory === "all" ? expenses : expenses.filter((exp) => exp.category === selectedCategory);
+  const totalAmount = visibleExpenses.reduce((accu, exp) => accu + exp.amount, 0);
+
+  const handleAddExpense = (expense: Expense) => setExpenses((prev) => [expense, ...prev]);
+
+
+  const handleDeleteExpense = (id: string) => setExpenses((prev) => prev.filter((exp) => exp.id !== id));
+
+  const handleChangeCategory = (e: React.ChangeEvent<HTMLSelectElement>) => setSelectedCategory(e.target.value as Category | "all");
+
+  return (
+    <div>
+      <Navbar brandName='Expense Tracker' links={link} />
+      <div className='grid gap-2 grid-rows-1 grid-cols-1 md:grid-cols-[1fr_3fr] mt-4'>
+        <ExpenseForm onAddExpense={handleAddExpense} />
+        <div >
+          <div className='flex justify-around'>
+            <select className=' appearance-none rounded-lg border border-gray-300 bg-white px-3 py-2 pr-10 text-sm text-gray-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20' value={selectedCategory} onChange={handleChangeCategory}>
+              <option value="all">All</option>
+              <option value="food">Food</option>
+              <option value="travel">Travel</option>
+              <option value="bills">Bills</option>
+              <option value="shopping">Shopping</option>
+              <option value="groceries">Groceries</option>
+              <option value="other">Other</option>
+
+            </select>
+            <span>Total:₹{totalAmount} {visibleExpenses.length === 0 ? "Count: 0 No expense in this category" : `Count :${visibleExpenses.length}`}</span>
+
+          </div>
+          <div className='grid grid-cols-1 md:grid-cols-3 gap-5 p-4'>
+            {visibleExpenses.map((exp) => (
+              <Card title={exp.title} key={exp.id} subtitle={`₹${exp.amount}`}>
+                <div className='flex justify-between items-center'>
+                  <Badge text={exp.category} color={categoryColor[exp.category]} />
+                  <Button label='Delete' variant='secondary' onClick={() => handleDeleteExpense(exp.id)} />
+                </div>
+              </Card>))}
+          </div>
+        </div>
       </div>
-    </>
+    </div>
   );
 }
 
