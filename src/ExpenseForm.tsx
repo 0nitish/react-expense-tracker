@@ -1,14 +1,16 @@
 import type { Category, Expense } from "./types";
 import { useState } from "react";
 import Button from "./components/Button";
-
+import getCurrentLocalDate from "./utility/currentDateLocal";
 interface ExpenseFormProps {
     onAddExpense: (expense: Expense) => void;
 }
+
 function ExpenseForm(props: ExpenseFormProps) {
     const [title, setTitle] = useState('');
     const [amount, setAmount] = useState('');
     const [category, setCategory] = useState<Category>("other");
+    const [dateTime, setDateTime] = useState(getCurrentLocalDate);
     const [error, setError] = useState<string | null>(null);
 
 
@@ -18,23 +20,38 @@ function ExpenseForm(props: ExpenseFormProps) {
         const inputTitle = title.trim();
         const inputAmount = Number(amount);
         const inputCategory = category;
-        if (inputTitle !== "" && inputAmount > 0) {
+        if (inputTitle !== "" && inputAmount > 0 && dateTime !== "") {
             props.onAddExpense({
                 id: crypto.randomUUID(),
                 title: inputTitle,
                 amount: inputAmount,
                 category: inputCategory,
+                date: dateTime,
             });
+
             setTitle("");
             setAmount("");
             setCategory("other");
             setError(null);
         } else {
-            setError("Title and Amount should be valid!");
+            setError("Title , Amount & Date should be valid!");
         }
 
 
     }
+    const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const selected = e.target.value;
+        const currentMax = getCurrentLocalDate();
+
+
+        // Guard against users typing a future time manually or sitting on the page
+        if (selected > currentMax) {
+            setDateTime(currentMax);
+        } else {
+            setDateTime(selected);
+        }
+    };
+
     const labelStyle = "block text-sm font-medium text-gray-700";
     const inputStyle = "w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-600 focus:outline-none";
 
@@ -57,6 +74,7 @@ function ExpenseForm(props: ExpenseFormProps) {
 
 
                 </select>
+                <input type="date" value={dateTime} onChange={handleDateChange} max={getCurrentLocalDate()} />
                 <div className="mt-4">
                     <Button label="Add Expense" type="submit" variant="primary" />
                 </div>
