@@ -4,12 +4,12 @@ import Badge from './components/Badge'
 import Navbar from './components/Navbar'
 import Card from './components/Card'
 import type { Expense } from './types'
-import { useState } from 'react'
 import type { Category } from './types'
 import ExpenseForm from './ExpenseForm'
 import categoryColor from './colorCode'
 import type { SortBy } from './types'
-
+import { Counter } from './components/Counter'
+import { useState } from 'react'
 
 
 const dummyExpense: Expense[] = [
@@ -112,6 +112,7 @@ function App() {
   const handleSortChange = (e: React.ChangeEvent<HTMLSelectElement>) => setSelectedSort(e.target.value as SortBy);
   return (
     <div>
+      <Counter />
       <Navbar brandName='Expense Tracker' links={link} />
       <div className='grid gap-2 grid-rows-1 grid-cols-1 md:grid-cols-[1fr_3fr] mt-4'>
         <ExpenseForm onAddExpense={handleAddExpense} />
@@ -155,7 +156,9 @@ function App() {
           </div>
         </div>
       </div>
+
     </div>
+
   );
 }
 
