@@ -4,6 +4,7 @@ import Button from "./components/Button";
 import getCurrentLocalDate from "./utility/currentDateLocal";
 interface ExpenseFormProps {
     onAddExpense: (expense: Expense) => void;
+    handleFormClose: () => void;
 }
 
 function ExpenseForm(props: ExpenseFormProps) {
@@ -53,12 +54,15 @@ function ExpenseForm(props: ExpenseFormProps) {
     };
 
     const labelStyle = "block text-sm font-medium text-gray-700";
-    const inputStyle = "w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-600 focus:outline-none";
+    const inputStyle = "w-full rounded-lg bg px-3 py-2 focus:border-blue-600 focus:outline-none bg-white/10";
 
     return (
-        <form className="rounded-md border-2 p-4 border-gray-100 shadow-xl mx-4" onSubmit={handleFormSubmit}>
+        <form className=" bg-white rounded-md p-10 border-2 border-dotted border-green-600 shadow-lg shadow-green-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" onSubmit={handleFormSubmit}>
             <div>
-                <h3>Expense Form</h3>
+                <div className="flex justify-between">
+                    <h3 className="text-amber-800 font-extrabold">Expense Form</h3>
+                    <Button label="close" variant="danger" onClick={props.handleFormClose} />
+                </div>
                 <label className={labelStyle} htmlFor="title">Title</label>
                 <input className={inputStyle} id="title" type="text" onChange={(e) => setTitle(e.target.value)} value={title} placeholder="e.g. Chai, Vegitables" />
                 <label className={labelStyle} htmlFor="amount">Amount</label>

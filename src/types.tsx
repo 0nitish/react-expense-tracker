@@ -8,3 +8,24 @@ export interface Expense {
     category: Category
     date: string
 }
+
+export interface Show {
+    id: number;
+    name: string;
+    language: string | null;
+    genres: string[];
+    premiered: string | null;
+    rating: {
+        average: number | null;
+    };
+    image: {
+        medium: string;
+        original: string;
+    } | null;
+}
+
+export interface TvMazeSearchResult {
+    score: number;
+    show: Show;
+}
+export type ActiveTab = "expenses" | "shows";

@@ -3,13 +3,13 @@ import Button from './components/Button'
 import Badge from './components/Badge'
 import Navbar from './components/Navbar'
 import Card from './components/Card'
-import type { Expense } from './types'
+import type { ActiveTab, Expense } from './types'
 import type { Category } from './types'
 import ExpenseForm from './ExpenseForm'
 import categoryColor from './colorCode'
 import type { SortBy } from './types'
-import { Counter } from './components/Counter'
 import { useState } from 'react'
+import ShowExplorer from './components/ShowExplorer'
 
 
 const dummyExpense: Expense[] = [
@@ -73,7 +73,8 @@ const dummyExpense: Expense[] = [
 
 
 
-const link = [{ id: 505, label: "Payment" }];
+const links: { id: ActiveTab, label: string }[] = [{ id: 'expenses', label: "Expenses" }, { id: 'shows', label: "Show Explorer" }];
+
 
 
 
@@ -84,7 +85,12 @@ function App() {
 
   const [selectedSort, setSelectedSort] = useState<SortBy>('date-desc');
 
+  const [expQuery, setExpQuery] = useState<string>("");
   const [query, setQuery] = useState<string>('');
+  const [activeTab, setActiveTab] = useState<ActiveTab>("expenses");
+  const [showAddExpense, setShowAddExpense] = useState<boolean>(false);
+
+
 
 
 
@@ -110,41 +116,54 @@ function App() {
 
   const handleChangeCategory = (e: React.ChangeEvent<HTMLSelectElement>) => setSelectedCategory(e.target.value as Category | "all");
   const handleSortChange = (e: React.ChangeEvent<HTMLSelectElement>) => setSelectedSort(e.target.value as SortBy);
+  const handleFormClose = () => { setShowAddExpense(prev => !prev) };
+
+  console.log(activeTab);
   return (
     <div>
-      <Counter />
-      <Navbar brandName='Expense Tracker' links={link} />
-      <div className='grid gap-2 grid-rows-1 grid-cols-1 md:grid-cols-[1fr_3fr] mt-4'>
-        <ExpenseForm onAddExpense={handleAddExpense} />
+      <Navbar brandName='Expense Tracker' links={links} onTabChange={setActiveTab} activeTab={activeTab} />
+
+      {(activeTab === 'shows') ? (
+        <div className='flex flex-col m-1 '>
+          <input className=' grow-0 appearance-none rounded-lg border border-gray-300 bg-white px-3 py-2 pr-10 text-sm text-gray-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20' type='text' value={expQuery} onChange={(e) => setExpQuery(e.target.value)} placeholder='Movie Name..' />
+
+          <ShowExplorer inputQuery={expQuery} />
+
+
+        </div>
+      ) : (activeTab === 'expenses') ? (
         <div >
-          <div className='flex justify-around'>
-            <select className=' appearance-none rounded-lg border border-gray-300 bg-white px-3 py-2 pr-10 text-sm text-gray-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20' value={selectedCategory} onChange={handleChangeCategory}>
-              <option value="all">All</option>
-              <option value="food">Food</option>
-              <option value="travel">Travel</option>
-              <option value="bills">Bills</option>
-              <option value="shopping">Shopping</option>
-              <option value="groceries">Groceries</option>
-              <option value="other">Other</option>
+          {showAddExpense && <ExpenseForm onAddExpense={handleAddExpense} handleFormClose={handleFormClose} />}
+          <div className='my-2 grid gap-2 grid-rows-2 [@media(min-width:830px)]:grid-cols-[1.5fr_1fr] [@media(min-width:830px)]:grid-rows-1'>
+            <div className='flex gap-3 flex-row justify-around ml-5 justify-self-start'>
+              <select className=' appearance-none rounded-lg border border-gray-300 bg-white px-3 py-2 pr-10 text-sm text-gray-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20' value={selectedCategory} onChange={handleChangeCategory}>
+                <option value="all">All</option>
+                <option value="food">Food</option>
+                <option value="travel">Travel</option>
+                <option value="bills">Bills</option>
+                <option value="shopping">Shopping</option>
+                <option value="groceries">Groceries</option>
+                <option value="other">Other</option>
 
-            </select>
-            <select className=' appearance-none rounded-lg border border-gray-300 bg-white px-3 py-2 pr-10 text-sm text-gray-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20'
-              value={selectedSort}
-              onChange={handleSortChange}>
-              <option value="date-desc">Latest </option>
-              <option value="date-asc">Oldest</option>
-              <option value="price-asc">Price(Low-High)</option>
-              <option value="price-desc">Price(High-Low)</option>
-
-
-            </select>
-            <input className=' appearance-none rounded-lg border border-gray-300 bg-white px-3 py-2 pr-10 text-sm text-gray-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20' type='text' value={query} onChange={(e) => setQuery(e.target.value)} placeholder='Search..' />
-
-            <span>Total:₹{totalAmount} {visibleExpenses.length === 0 ? "Count: 0 No expense in this category" : `Count :${visibleExpenses.length}`}</span>
+              </select>
+              <select className=' appearance-none rounded-lg border border-gray-300 bg-white px-3 py-2 pr-10 text-sm text-gray-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20'
+                value={selectedSort}
+                onChange={handleSortChange}>
+                <option value="date-desc">Latest </option>
+                <option value="date-asc">Oldest</option>
+                <option value="price-asc">Price(Low-High)</option>
+                <option value="price-desc">Price(High-Low)</option>
 
 
+              </select>
+              <input className=' appearance-none rounded-lg border border-gray-300 bg-white px-3 py-2 pr-10 text-sm text-gray-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20' type='text' value={query} onChange={(e) => setQuery(e.target.value)} placeholder='Search..' />
+            </div>
+            <div className='justify-self-center [@media(min-width:830px)]:justify-self-end'>
+              <span>Total:₹{totalAmount} {visibleExpenses.length === 0 ? "Count: 0 No expense in this category" : `Count :${visibleExpenses.length}`}</span>
+              <button className={`m-2 rounded-full text-white font-bold px-3   ${showAddExpense ? `bg-gray-600 cursor-not-allowed` : ` bg-blue-600 hover:bg-blue-700 cursor-pointer`}`} disabled={showAddExpense} title='Add Expense' onClick={handleFormClose}>Add Expense</button>
+            </div>
           </div>
-          <div className='grid grid-cols-1 md:grid-cols-3 gap-5 p-4'>
+          <div className='grid gap-2 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]'>
             {visibleExpenses.length > 0 ? visibleExpenses.map((exp) => (
               <Card title={exp.title} key={exp.id} subtitle={`₹${exp.amount}`}>
                 <div className='flex justify-between items-center'>
@@ -155,9 +174,12 @@ function App() {
               </Card>)) : "NO Expense Found!"}
           </div>
         </div>
-      </div>
+      ) : <p>invalid Tab</p>
+      }
 
-    </div>
+
+
+    </div >
 
   );
 }
