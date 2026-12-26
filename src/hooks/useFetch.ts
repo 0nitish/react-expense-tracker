@@ -18,9 +18,8 @@ export default function useFetch<T>(url: string | null): FetchResult<T> & { refe
 
     useEffect(() => {
 
-
-        const controller = new AbortController();
         if (!url) return;
+        const controller = new AbortController();
         const fetchData = async () => {
             setLoading(true);
             setError(null);
@@ -34,6 +33,7 @@ export default function useFetch<T>(url: string | null): FetchResult<T> & { refe
             } catch (e) {
                 if (e instanceof Error && e.name === "AbortError") return;
                 setError((e instanceof Error) ? e.message : "Unknown Error");
+                setData(null);
 
             } finally {
                 //only executes when either data is retrived []/[...] or fetch aborted

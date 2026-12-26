@@ -38,8 +38,8 @@ export default function ShowExplorer({ inputQuery = "" }: ShowExplroerProps) {
                 <div className='border-2 border-dashed border-amber-400 p-2 grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4'>
                     {
                         data?.map(({ show }) => (
-                            <div className="hover:scale-110  transition-transform">
-                                <Card key={show.id} title={show.name} >
+                            <div key={show.id} className="hover:scale-110  transition-transform">
+                                <Card title={show.name} >
                                     {show.image ? (
                                         <img className="rounded-md" src={show.image.medium ?? show.image.original} alt={show.name} />
                                     ) : <img src={movieFallback} className="" alt="movie poster is not available" />}
