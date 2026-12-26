@@ -8,12 +8,12 @@ interface SearchResult {
     score: number;
     show: Show;
 }
-interface ShowExplroerProps {
+interface ShowExplorerProps {
     inputQuery: string;
 }
 
 
-export default function ShowExplorer({ inputQuery = "" }: ShowExplroerProps) {
+export default function ShowExplorer({ inputQuery = "" }: ShowExplorerProps) {
     const debouncedQuery = useDebounce(inputQuery, 400);
 
     const trimmed = debouncedQuery?.trim();
@@ -34,20 +34,24 @@ export default function ShowExplorer({ inputQuery = "" }: ShowExplroerProps) {
                 </div>
             ) : data && data.length === 0 ? (
                 <p>No shows found for "{trimmed}"</p>
-            ) : data && (
+            ) : data ? (
                 <div className='border-2 border-dashed border-amber-400 p-2 grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4'>
                     {
                         data?.map(({ show }) => (
-                            <div key={show.id} className="hover:scale-110  transition-transform">
+                            <div key={show.id} className="hover:scale-105  transition-transform">
                                 <Card title={show.name} >
                                     {show.image ? (
-                                        <img className="rounded-md" src={show.image.medium ?? show.image.original} alt={show.name} />
-                                    ) : <img src={movieFallback} className="" alt="movie poster is not available" />}
+                                        <img className="w-full h-75 object-cover rounded-md" src={show.image.medium ?? show.image.original} alt={show.name} />
+                                    ) : <img src={movieFallback} className="w-full h-75 object-cover rounded-md" alt="movie poster is not available" />}
                                 </Card>
                             </div>
                         ))
                     }
                 </div>
+            ) : (
+                <p className="text-gray-500 text-center mt-6">
+                    Type a movie or TV show name to search...
+                </p>
             )
 
             }
