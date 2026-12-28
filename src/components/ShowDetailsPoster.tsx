@@ -19,18 +19,18 @@ export default function ShowDetailsPoster({ show, isFavorite, toggleFavorite }: 
 
                 <Button variant={isFavorite(show.id) ? 'danger' : 'secondary'} label={isFavorite(show.id) ? "Remove from Favorites" : "Add to Favorites"} onClick={() => { toggleFavorite(show) }}></Button>
             </div>
-            <div className="grid gird-cols-1 [@media(min-width:700px)]:grid-cols-[4fr_6fr] gap-4">
+            <div className="grid grid-cols-1 [@media(min-width:700px)]:grid-cols-[4fr_6fr] gap-4">
                 <div className="mx-auto">
                     {show.image ? (
-                        <img className="w-90 h-auto object-cover rounded-md" src={show.image.medium ?? show.image.original} alt={show.name} />
-                    ) : <img src={movieFallback} className="w-full h-75 object-cover rounded-md" alt="movie poster is not available" />
+                        <img className="w-100% max-w-sm object-cover rounded-md" src={show.image.original ?? show.image.medium} alt={show.name} />
+                    ) : <img src={movieFallback} className="w-full h-auto object-cover rounded-md" alt="movie poster is not available" />
                     }
                 </div>
                 <div>
                     <p>Rating: {show.rating?.average ?? "N/A"}</p>
                     <p>Premiered: {show.premiered ?? "N/A"}</p>
                     <p>Language: {show.language ?? "N/A"}</p>
-                    <p>Summery: {show.summary?.replace(/<[^>]+>/g, "N/A")}</p>
+                    <p>Summery: {show.summary?.replace(/<[^>]+>/g, "")}</p>
                     {show.genres.map(genre => <Badge text={genre} ></Badge>)}
                 </div>
 

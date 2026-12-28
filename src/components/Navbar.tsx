@@ -18,12 +18,14 @@ const Navbar = ({ brandName, links, favoriteCount }: NavProps) => {
 
     return (
         <nav className="flex justify-between rounded-md px-6 py-4 bg-white border-b border-slate-200 items-center">
-            <span className="font-bold text-lg">{brandName}</span>
+            <NavLink end to="/" className='hover:cursor-pointer   select-none'>
+                <span className="font-bold text-lg">{brandName}</span>
+            </NavLink>
             <ul className="flex justify-between gap-4  " >
-                <li> <NavLink end to="/" className={({ isActive }) => styleNavBar(isActive)}>Explore</NavLink></li>
+
                 {links.map((l) => (
                     <li>
-                        <NavLink end to={l.id} className={({ isActive }) => styleNavBar(isActive)}>{l.label}{l.id === 'favorite' ? `:${favoriteCount}` : ``}</NavLink>
+                        <NavLink end to={l.id === 'show' ? '/' : l.id} className={({ isActive }) => styleNavBar(isActive)}>{l.label}{l.id === 'favorite' ? `:${favoriteCount}` : ``}</NavLink>
                     </li>
                 ))
                 }

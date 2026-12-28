@@ -17,6 +17,7 @@ import PageNotFound from './pages/NotFoundPage';
 
 
 
+const links: { id: ActiveTab, label: string }[] = [{ id: 'show', label: 'Explore' }, { id: 'expense', label: "Expense" }, { id: 'favorite', label: "Favorite" }];
 
 
 function App() {
@@ -24,7 +25,6 @@ function App() {
 
 
   const { favorites, isFavorite, toggleFavorite } = useFavorites();
-  const links: { id: ActiveTab, label: string }[] = [{ id: 'expense', label: "Expense" }, { id: 'favorite', label: "Favorite" }];
 
 
 

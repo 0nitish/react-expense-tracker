@@ -28,7 +28,7 @@ export default function DetailPage(props: IsFavorite & ToggleFavorite) {
 
             ) : (
                 <p className="text-gray-500 text-center mt-6">
-                    Type a movie or TV show name to search...
+                    Show not found.
                 </p>
             )
 
