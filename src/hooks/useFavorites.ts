@@ -8,7 +8,7 @@ export default function useFavorites() {
     const [favorites, setFavorites] = useState<Show[]>(() => {
         try {
             const favShow = localStorage.getItem(FAVORITE_STORAGE_ID);
-            if (favShow) return JSON.parse(favShow) as Show[];
+            if (favShow && Array.isArray(favShow)) return JSON.parse(favShow) as Show[];
             else return [];
         } catch {
             return [];
@@ -33,7 +33,11 @@ export default function useFavorites() {
     };
 
     useEffect(() => {
-        localStorage.setItem(FAVORITE_STORAGE_ID, JSON.stringify(favorites));
+        try {
+            localStorage.setItem(FAVORITE_STORAGE_ID, JSON.stringify(favorites));
+        } catch {
+            //
+        }
     }, [favorites])
 
     return { favorites, isFavorite, toggleFavorite };

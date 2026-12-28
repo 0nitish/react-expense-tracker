@@ -31,7 +31,7 @@ export default function ShowDetailsPoster({ show, isFavorite, toggleFavorite }: 
                     <p>Premiered: {show.premiered ?? "N/A"}</p>
                     <p>Language: {show.language ?? "N/A"}</p>
                     <p>Summery: {show.summary?.replace(/<[^>]+>/g, "")}</p>
-                    {show.genres.map(genre => <Badge text={genre} ></Badge>)}
+                    {show.genres.map(genre => <Badge key={genre} text={genre} ></Badge>)}
                 </div>
 
             </div>
