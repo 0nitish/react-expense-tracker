@@ -22,10 +22,20 @@ export interface Show {
         medium: string;
         original: string;
     } | null;
+    summary?: string | null;
+    status?: string | null;
 }
 
 export interface TvMazeSearchResult {
     score: number;
     show: Show;
 }
-export type ActiveTab = "expenses" | "shows";
+export type ActiveTab = "expense" | "show" | "favorite";
+
+
+export interface IsFavorite {
+    isFavorite: (id: number) => boolean;
+}
+export interface ToggleFavorite {
+    toggleFavorite: (show: Show) => void;
+}
