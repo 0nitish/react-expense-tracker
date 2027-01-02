@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Show } from "../types";
+import type { Show } from "../types/index";
 const FAVORITE_STORAGE_ID = 'fav_show';
 
 
@@ -7,8 +7,12 @@ export default function useFavorites() {
 
     const [favorites, setFavorites] = useState<Show[]>(() => {
         try {
-            const favShow = localStorage.getItem(FAVORITE_STORAGE_ID);
-            if (favShow && Array.isArray(favShow)) return JSON.parse(favShow) as Show[];
+            const favShow: Show[] = JSON.parse(localStorage.getItem(FAVORITE_STORAGE_ID) ?? '');
+            if (favShow && Array.isArray(favShow)) {
+                console.log(favShow)
+                return favShow
+
+            }
             else return [];
         } catch {
             return [];

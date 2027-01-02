@@ -1,4 +1,5 @@
-import type { Badgecolor } from "../types";
+import type { Badgecolor } from "../utility/colorCode";
+
 interface BadgeProps {
     text: string
     color?: Badgecolor
@@ -15,7 +16,9 @@ const colorMap: Record<Badgecolor, string> = {
 const Badge = ({ text, color = "blue" }: BadgeProps) => {
 
     return (
-        <span className={`${colorMap[color]} inline-block px-2.5 py-0.5 text-xs font-medium rounded-full  `}>
+        <span className={`${colorMap[color]} 
+        inline-block px-1 py-0.5 text-xs font-md 
+        rounded-full shrink-0  `}>
             {text}
         </span>
     )

@@ -1,6 +1,6 @@
-import type { Category, Badgecolor } from "./types";
+import type { Category } from "../types/index";
 
-
+export type Badgecolor = "blue" | "green" | "amber" | "red" | "yellow" | "pink";
 const categoryColor: Record<Category, Badgecolor> = {
     food: 'green',
     groceries: 'yellow',

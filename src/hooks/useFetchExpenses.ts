@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Expense } from "../types";
+import type { Expense } from "../types/index";
 
 
 const EXPENSE_LOCAL_KEY = 'expense_v1';

@@ -1,13 +1,13 @@
-import type { Category, Expense } from "./types";
-import { useState } from "react";
-import Button from "./components/Button";
-import getCurrentLocalDate from "./utility/currentDateLocal";
+import type { Category, Expense } from "../../types/index";
+import { useEffect, useState } from "react";
+import Button from "../Button";
+import getCurrentLocalDate from "../../utility/currentDateLocal";
 interface ExpenseFormProps {
     onAddExpense: (expense: Expense) => void;
-    handleFormClose: () => void;
+    handleFormClose: (state: boolean) => void;
 }
 
-function ExpenseForm(props: ExpenseFormProps) {
+function ExpenseForm({ onAddExpense, handleFormClose }: ExpenseFormProps) {
     const [title, setTitle] = useState('');
     const [amount, setAmount] = useState('');
     const [category, setCategory] = useState<Category>("other");
@@ -22,13 +22,14 @@ function ExpenseForm(props: ExpenseFormProps) {
         const inputAmount = Number(amount);
         const inputCategory = category;
         if (inputTitle !== "" && inputAmount > 0 && dateTime !== "") {
-            props.onAddExpense({
+            onAddExpense({
                 id: crypto.randomUUID(),
                 title: inputTitle,
                 amount: inputAmount,
                 category: inputCategory,
                 date: dateTime,
             });
+            handleFormClose(false);
 
             setTitle("");
             setAmount("");
@@ -53,15 +54,27 @@ function ExpenseForm(props: ExpenseFormProps) {
         }
     };
 
+    useEffect(() => {
+        const handleCloseEvent = (e: KeyboardEvent) => {
+            if (e.key == 'Escape') {
+                handleFormClose(false);
+            }
+        };
+        window.addEventListener('keydown', handleCloseEvent);
+
+        return () => window.removeEventListener('keydown', handleCloseEvent);
+    }, [handleFormClose])
+
     const labelStyle = "block text-sm font-medium text-gray-700";
-    const inputStyle = "w-full rounded-lg bg px-3 py-2 focus:border-blue-600 focus:outline-none bg-white/10";
+    const inputStyle =
+        "w-full rounded-lg border border-white/20 bg-white/10 px-3 py-2 focus-visible:border-blue-600 focus-visible:outline-none";
 
     return (
-        <form className=" bg-white rounded-md p-10 border-2 border-dotted border-green-600 shadow-lg shadow-green-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" onSubmit={handleFormSubmit}>
+        <form className=" bg-white rounded-md border-2 border-dotted border-green-600 shadow-lg shadow-green-400 fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[92%] max-w-md p-6 sm:p-8" onSubmit={handleFormSubmit}>
             <div>
                 <div className="flex justify-between">
                     <h3 className="text-amber-800 font-extrabold">Expense Form</h3>
-                    <Button label="close" variant="danger" onClick={props.handleFormClose} />
+                    <Button label="close" variant="danger" onClick={() => handleFormClose(false)} />
                 </div>
                 <label className={labelStyle} htmlFor="title">Title</label>
                 <input className={inputStyle} id="title" type="text" onChange={(e) => setTitle(e.target.value)} value={title} placeholder="e.g. Chai, Vegitables" />
@@ -78,12 +91,13 @@ function ExpenseForm(props: ExpenseFormProps) {
 
 
                 </select>
-                <input type="date" value={dateTime} onChange={handleDateChange} max={getCurrentLocalDate()} />
+                <label htmlFor="expense-date" className={labelStyle}>Choose Date: </label>
+                <input id="expense-date" type="date" value={dateTime} onChange={handleDateChange} max={getCurrentLocalDate()} />
                 <div className="mt-4">
                     <Button label="Add Expense" type="submit" variant="primary" />
                 </div>
             </div>
-            <div className={`shadow-rose-400 p-4  }`}>
+            <div className='shadow-rose-400 p-4'>
                 {error && (<p className="text-red-500 text-md font-bold border-t-2 border-red-600" >
                     {error}
                 </p>)
