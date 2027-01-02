@@ -3,8 +3,7 @@ import useDebounce from "../hooks/useDebounce";
 import useFetch from "../hooks/useFetch";
 import movieFallback from '../assets/movie_img_fallback.png';
 import type { Show } from "../types/index";
-import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import SearchBar from "../components/SearchBar";
 import useFavoriteContext from "../context/favoriteContext";
 import { MovieCard } from "../components/MovieCard";
@@ -20,19 +19,27 @@ interface SearchResult {
 }
 
 
-export default function ExplorePage() {
-    const [rawQuery, setRawQuery] = useState("batman");
+export default function ExplorePage({ initialQuery = "god" }: { initialQuery?: string }) {
 
+    const [urlQuery, setUrlQuery] = useSearchParams({ q: initialQuery });
 
-    const debouncedQuery = useDebounce(rawQuery, 400);
+    const debouncedQuery = useDebounce(urlQuery.get("q"), 400);
 
     const trimmed = debouncedQuery?.trim();
+
+
+
+
     const url = trimmed
         ? `https://api.tvmaze.com/search/shows?q=${encodeURIComponent(trimmed)}`
         : null;
 
     const { data, loading, error, refetch } = useFetch<SearchResult[]>(url);
     const { isFavorite, toggleFavorite } = useFavoriteContext();
+
+    const handleChangeQuery = (query: string) => setUrlQuery({ q: query });
+
+
 
 
 
@@ -42,7 +49,7 @@ export default function ExplorePage() {
             <header className="flex justify-between items-center  w-full  px-4">
 
                 <h3 className="text-red-500 font-bold">Explore Movies</h3>
-                <SearchBar onChange={setRawQuery} value={rawQuery} />
+                <SearchBar onChange={handleChangeQuery} value={urlQuery.get('q') ?? ''} />
             </header>
 
             {loading ? (
