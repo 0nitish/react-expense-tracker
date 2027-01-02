@@ -27,7 +27,7 @@ export const ExpneseList = (props: ExpenseListProp) => {
                         <Badge text={exp.category} color={color[exp.category]} />
                         <Button label='Delete' variant='danger' onClick={() => props.removeExpense(exp.id)} />
                     </div>
-                </Card>)) : <EmptyState message="No Expense Founded for given query parameter" />}
+                </Card>)) : <EmptyState message="No Expense Founded!" />}
         </main>
     );
 }
